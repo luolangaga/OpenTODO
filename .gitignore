@@ -1,0 +1,12 @@
+bin/
+obj/
+.tools/
+artifacts/
+.wrangler/
+node_modules/
+*.db*
+*.pdb
+.env
+.dev.vars
+.vs/
+*.user

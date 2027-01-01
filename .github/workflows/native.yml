@@ -1,0 +1,45 @@
+name: Native builds
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+          - os: ubuntu-24.04
+            rid: linux-x64
+          - os: macos-15
+            rid: osx-arm64
+          - os: macos-15-intel
+            rid: osx-x64
+    timeout-minutes: 40
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: dotnet test Tests
+      - shell: pwsh
+        run: ./publish.ps1 -Rid ${{ matrix.rid }}
+      - shell: pwsh
+        run: |
+          $exe = if ($IsWindows) { "OpenTODO.Server.exe" } else { "OpenTODO.Server" }
+          node Tests/integration.mjs "artifacts/${{ matrix.rid }}/server/$exe"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenTODO-${{ matrix.rid }}
+          path: artifacts/OpenTODO-${{ matrix.rid }}.zip
+          if-no-files-found: error
+          compression-level: 0
+

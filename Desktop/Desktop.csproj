@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><OutputType>WinExe</OutputType><AssemblyName>OpenTODO</AssemblyName><PublishAot>true</PublishAot></PropertyGroup>
+<ItemGroup><PackageReference Include="AwAUI.DevTools" Version="0.4.2" Condition="'$(Configuration)'=='Debug'"/><ProjectReference Include="../Client/Client.csproj"/><PackageReference Include="AwAUI.Desktop.App" Version="0.4.2"/></ItemGroup>
+</Project>

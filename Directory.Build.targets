@@ -1,0 +1,16 @@
+<Project>
+  <ItemGroup Condition="'$(TargetFramework)'=='net10.0'">
+    <KnownILCompilerPack Update="Microsoft.DotNet.ILCompiler" ILCompilerPackVersion="10.0.16" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(PublishAot)'=='true' and '$(RuntimeIdentifier)'!=''">
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+  </PropertyGroup>
+  <!-- Code-first views use explicit lifecycle overrides. The optional markup generator
+       distributed with AwAUI 0.4.2 targets a newer Roslyn than the .NET 10 SDK. -->
+  <Target Name="CodeFirstViews" BeforeTargets="CoreCompile" Condition="'$(AwAUIUseMarkup)' == 'false'">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'AwAUI.Generators'" />
+    </ItemGroup>
+  </Target>
+</Project>
+

@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS accounts(name TEXT PRIMARY KEY,uid TEXT UNIQUE NOT NULL,password TEXT NOT NULL,admin INTEGER NOT NULL,disabled INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS tickets(hash TEXT PRIMARY KEY,name TEXT NOT NULL,expires BIGINT NOT NULL);
+CREATE INDEX IF NOT EXISTS ticket_expiry ON tickets(expires);
+CREATE TABLE IF NOT EXISTS books(id TEXT PRIMARY KEY,owner TEXT NOT NULL,revision INTEGER NOT NULL,data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS books_owner ON books(owner);
+CREATE TABLE IF NOT EXISTS shares(book TEXT NOT NULL,name TEXT NOT NULL,PRIMARY KEY(book,name));
+CREATE INDEX IF NOT EXISTS shares_member ON shares(name);
+CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY,data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,stamp BIGINT NOT NULL,entry TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS audit_time ON audit(stamp);
+INSERT INTO settings(id,data) VALUES (1,'{"title":"OpenTODO","registration":true,"minLength":10,"sessionHours":168,"maxUsers":1000,"sharing":true,"domain":""}') ON CONFLICT DO NOTHING;

@@ -1,0 +1,52 @@
+@base = http://127.0.0.1:5080
+@token = {{signin.response.body.$.token}}
+@id = 1bcd0000000000000000000000000001
+### Health
+GET {{base}}/health
+### Register
+POST {{base}}/register
+Content-Type: application/json
+
+{"name":"demo","password":"change-before-use"}
+### Sign in
+# @name signin
+POST {{base}}/login
+Content-Type: application/json
+
+{"name":"demo","password":"change-before-use"}
+### Accessible lists
+GET {{base}}/books
+Authorization: Bearer {{token}}
+### Write once, repeating it should give 409
+PUT {{base}}/books/{{id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"version":0,"data":"{\"id\":\"{{id}}\",\"name\":\"Work\",\"changed\":1,\"items\":[]}"}
+### Read
+GET {{base}}/books/{{id}}
+Authorization: Bearer {{token}}
+### Share with another registered user
+POST {{base}}/books/{{id}}/share
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"other","allow":true}
+### Admin
+GET {{base}}/admin
+Authorization: Bearer {{token}}
+### Policy
+PUT {{base}}/admin
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"OpenTODO","registration":true,"sharing":true,"minLength":10,"sessionHours":168,"maxUsers":1000,"domain":""}
+### Invalidate another member's sessions
+POST {{base}}/admin/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"name":"other","action":"revoke"}
+### Sign out
+POST {{base}}/logout
+Authorization: Bearer {{token}}
